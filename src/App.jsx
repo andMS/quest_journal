@@ -31,6 +31,23 @@ function App() {
     saveToStorage(STORAGE_KEYS.questLogs, questLogs);
   }, [questLogs]);
 
+function handleAddQuest(newQuest) {
+  setQuests((currentQuests) => [newQuest, ...currentQuests]);
+}
+
+
+function handleDeleteQuest(questId) {
+  const confirmed = window.confirm(
+    "¿Seguro que quieres eliminar este side quest? Esta acción lo quitará de tu biblioteca, pero no borrará tus registros del Journal."
+  );
+
+  if (!confirmed) return;
+
+  setQuests((currentQuests) =>
+    currentQuests.filter((quest) => quest.id !== questId)
+  );
+}
+
   function handleCompleteQuest(logEntry) {
     setQuestLogs((currentLogs) => [...currentLogs, logEntry]);
 
@@ -65,7 +82,13 @@ function App() {
     generate: (
       <GenerateQuest quests={quests} onCompleteQuest={handleCompleteQuest} />
     ),
-    library: <QuestLibrary quests={quests} />,
+library: (
+  <QuestLibrary
+    quests={quests}
+    onAddQuest={handleAddQuest}
+    onDeleteQuest={handleDeleteQuest}
+  />
+),
     journal: <Journal questLogs={questLogs} />,
     stats: <Stats quests={quests} questLogs={questLogs} />,
   };
