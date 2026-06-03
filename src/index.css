@@ -258,3 +258,22 @@ textarea {
 .stat-card strong {
   font-size: 1.4rem;
 }
+
+.app-footer {
+  max-width: 960px;
+  margin: 48px auto 0;
+  padding-top: 24px;
+  border-top: 1px solid #2f2f2f;
+}
+
+.danger-button {
+  border: 1px solid #5a2b2b;
+  background: #251313;
+  color: #ffb7b7;
+  border-radius: 999px;
+  padding: 10px 16px;
+}
+
+.danger-button:hover {
+  background: #351818;
+}

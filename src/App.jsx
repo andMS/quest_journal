@@ -1,5 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { defaultQuests } from "./data/defaultQuests";
+import {
+  loadFromStorage,
+  saveToStorage,
+  STORAGE_KEYS,
+} from "./utils/storage";
 
 import Home from "./pages/Home";
 import GenerateQuest from "./pages/GenerateQuest";
@@ -9,8 +14,22 @@ import Stats from "./pages/Stats";
 
 function App() {
   const [currentPage, setCurrentPage] = useState("home");
-  const [quests, setQuests] = useState(defaultQuests);
-  const [questLogs, setQuestLogs] = useState([]);
+
+  const [quests, setQuests] = useState(() =>
+    loadFromStorage(STORAGE_KEYS.quests, defaultQuests)
+  );
+
+  const [questLogs, setQuestLogs] = useState(() =>
+    loadFromStorage(STORAGE_KEYS.questLogs, [])
+  );
+
+  useEffect(() => {
+    saveToStorage(STORAGE_KEYS.quests, quests);
+  }, [quests]);
+
+  useEffect(() => {
+    saveToStorage(STORAGE_KEYS.questLogs, questLogs);
+  }, [questLogs]);
 
   function handleCompleteQuest(logEntry) {
     setQuestLogs((currentLogs) => [...currentLogs, logEntry]);
@@ -30,13 +49,21 @@ function App() {
     );
   }
 
+  function handleResetProgress() {
+    const confirmed = window.confirm(
+      "¿Seguro que quieres borrar tu progreso? Se eliminarán tus logs y se restaurarán los quests iniciales."
+    );
+
+    if (!confirmed) return;
+
+    setQuests(defaultQuests);
+    setQuestLogs([]);
+  }
+
   const pages = {
     home: <Home quests={quests} questLogs={questLogs} />,
     generate: (
-      <GenerateQuest
-        quests={quests}
-        onCompleteQuest={handleCompleteQuest}
-      />
+      <GenerateQuest quests={quests} onCompleteQuest={handleCompleteQuest} />
     ),
     library: <QuestLibrary quests={quests} />,
     journal: <Journal questLogs={questLogs} />,
@@ -54,6 +81,12 @@ function App() {
       </nav>
 
       <main className="page-container">{pages[currentPage]}</main>
+
+      <footer className="app-footer">
+        <button className="danger-button" onClick={handleResetProgress}>
+          Resetear progreso
+        </button>
+      </footer>
     </div>
   );
 }
