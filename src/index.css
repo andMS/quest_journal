@@ -15,3 +15,36 @@ textarea,
 select {
   font: inherit;
 }
+
+button {
+  cursor: pointer;
+}
+
+.app-shell {
+  min-height: 100vh;
+  padding: 24px;
+}
+
+.navbar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 32px;
+  flex-wrap: wrap;
+}
+
+.navbar button {
+  border: 1px solid #333;
+  background: #1c1c1c;
+  color: #f5f5f5;
+  border-radius: 999px;
+  padding: 10px 16px;
+}
+
+.navbar button:hover {
+  background: #292929;
+}
+
+.page-container {
+  max-width: 960px;
+  margin: 0 auto;
+}
