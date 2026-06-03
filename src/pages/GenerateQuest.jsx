@@ -1,16 +1,12 @@
 import { useState } from "react";
 import CompleteQuestModal from "../components/CompleteQuestModal";
 import {
-  defaultQuests,
   questCategories,
   energyLevels,
   questSizes,
 } from "../data/defaultQuests";
 
-function GenerateQuest() {
-  const [quests, setQuests] = useState(defaultQuests);
-  const [questLogs, setQuestLogs] = useState([]);
-
+function GenerateQuest({ quests, onCompleteQuest }) {
   const [selectedSize, setSelectedSize] = useState("small");
   const [selectionMode, setSelectionMode] = useState("all");
   const [selectedCategory, setSelectedCategory] = useState("");
@@ -42,28 +38,11 @@ function GenerateQuest() {
     setCurrentQuest(availableQuests[randomIndex]);
   }
 
-  function handleCompleteQuest(logEntry) {
-    setQuestLogs((currentLogs) => [...currentLogs, logEntry]);
-
-    setQuests((currentQuests) =>
-      currentQuests.map((quest) => {
-        if (quest.id !== logEntry.questId) {
-          return quest;
-        }
-
-        return {
-          ...quest,
-          timesCompleted: quest.timesCompleted + 1,
-          isActive: logEntry.repeatAgain,
-        };
-      })
-    );
-
+  function handleSaveLog(logEntry) {
+    onCompleteQuest(logEntry);
     setIsCompleteModalOpen(false);
     setCurrentQuest(null);
     setHasGenerated(false);
-
-    console.log("Quest logs:", [...questLogs, logEntry]);
   }
 
   return (
@@ -192,7 +171,7 @@ function GenerateQuest() {
         <CompleteQuestModal
           quest={currentQuest}
           onClose={() => setIsCompleteModalOpen(false)}
-          onSave={handleCompleteQuest}
+          onSave={handleSaveLog}
         />
       )}
     </section>
