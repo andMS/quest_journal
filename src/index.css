@@ -277,3 +277,66 @@ textarea {
 .danger-button:hover {
   background: #351818;
 }
+
+.hero-card {
+  border: 1px solid #2f2f2f;
+  background:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.08), transparent 35%),
+    #181818;
+  border-radius: 28px;
+  padding: 32px;
+  margin-bottom: 24px;
+}
+
+.hero-card h1 {
+  max-width: 760px;
+  font-size: clamp(2rem, 5vw, 4rem);
+  line-height: 1;
+  margin: 8px 0 16px;
+}
+
+.hero-card p {
+  max-width: 680px;
+  color: #cfcfcf;
+  line-height: 1.6;
+}
+
+.eyebrow {
+  color: #a8a8a8;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.weekly-card {
+  border: 1px solid #2f2f2f;
+  background: #1a1a1a;
+  border-radius: 24px;
+  padding: 24px;
+  margin-top: 24px;
+}
+
+.weekly-card h2 {
+  margin: 8px 0 16px;
+}
+
+.weekly-card p {
+  color: #cfcfcf;
+}
+
+.progress-bar {
+  height: 14px;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #111;
+  border: 1px solid #333;
+}
+
+.progress-bar__fill {
+  height: 100%;
+  border-radius: inherit;
+  background: #f5f5f5;
+  transition: width 0.3s ease;
+}
