@@ -1,8 +1,140 @@
+import { useState } from "react";
+import {
+  defaultQuests,
+  questCategories,
+  energyLevels,
+  questSizes,
+} from "../data/defaultQuests";
+
 function GenerateQuest() {
+  const [selectedSize, setSelectedSize] = useState("small");
+  const [selectionMode, setSelectionMode] = useState("all");
+  const [selectedCategory, setSelectedCategory] = useState("");
+  const [selectedEnergy, setSelectedEnergy] = useState("");
+  const [currentQuest, setCurrentQuest] = useState(null);
+
+  function generateQuest() {
+    let availableQuests = defaultQuests.filter((quest) => {
+      const matchesSize = quest.size === selectedSize;
+      const matchesCategory =
+        selectionMode === "all" || quest.category === selectedCategory;
+      const matchesEnergy =
+        selectedEnergy === "" || quest.energy === selectedEnergy;
+      const isActive = quest.isActive;
+
+      return matchesSize && matchesCategory && matchesEnergy && isActive;
+    });
+
+    if (availableQuests.length === 0) {
+      setCurrentQuest(null);
+      return;
+    }
+
+    const randomIndex = Math.floor(Math.random() * availableQuests.length);
+    setCurrentQuest(availableQuests[randomIndex]);
+  }
+
   return (
     <section>
       <h1>Generate Quest</h1>
       <p>Elige el tipo de side quest que quieres hacer hoy.</p>
+
+      <div className="generator-panel">
+        <div className="form-group">
+          <label>Tamaño</label>
+          <div className="button-group">
+            {questSizes.map((size) => (
+              <button
+                key={size.value}
+                className={selectedSize === size.value ? "active" : ""}
+                onClick={() => setSelectedSize(size.value)}
+              >
+                {size.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="form-group">
+          <label>Modo de selección</label>
+          <div className="button-group">
+            <button
+              className={selectionMode === "all" ? "active" : ""}
+              onClick={() => setSelectionMode("all")}
+            >
+              Al azar de todos
+            </button>
+
+            <button
+              className={selectionMode === "category" ? "active" : ""}
+              onClick={() => setSelectionMode("category")}
+            >
+              Por categoría
+            </button>
+          </div>
+        </div>
+
+        {selectionMode === "category" && (
+          <div className="form-group">
+            <label>Categoría</label>
+            <select
+              value={selectedCategory}
+              onChange={(event) => setSelectedCategory(event.target.value)}
+            >
+              <option value="">Selecciona una categoría</option>
+              {questCategories.map((category) => (
+                <option key={category} value={category}>
+                  {category}
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
+
+        <div className="form-group">
+          <label>Energía</label>
+          <select
+            value={selectedEnergy}
+            onChange={(event) => setSelectedEnergy(event.target.value)}
+          >
+            <option value="">Cualquier energía</option>
+            {energyLevels.map((energy) => (
+              <option key={energy.value} value={energy.value}>
+                {energy.label}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <button className="primary-button" onClick={generateQuest}>
+          Generar side quest
+        </button>
+      </div>
+
+      {currentQuest && (
+        <article className="quest-card featured-quest">
+          <div className="quest-card__header">
+            <span>{currentQuest.category}</span>
+            <span>{currentQuest.xp} XP</span>
+          </div>
+
+          <h2>{currentQuest.title}</h2>
+          <p>{currentQuest.description}</p>
+
+          <div className="quest-card__meta">
+            <span>{currentQuest.size === "small" ? "Pequeño" : "Grande"}</span>
+            <span>Energía: {currentQuest.energy}</span>
+            <span>{currentQuest.durationMinutes} min</span>
+          </div>
+        </article>
+      )}
+
+      {currentQuest === null && (
+        <p className="empty-state">
+          Genera una side quest para empezar. Si no aparece nada, prueba con
+          otros filtros.
+        </p>
+      )}
     </section>
   );
 }
