@@ -213,3 +213,23 @@ textarea {
   gap: 10px;
   color: #d8d8d8;
 }
+
+.quest-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.quest-actions button {
+  border: 1px solid #333;
+  background: #1f1f1f;
+  color: #f5f5f5;
+  border-radius: 999px;
+  padding: 10px 16px;
+}
+
+.quest-actions .primary-button {
+  background: #f5f5f5;
+  color: #111;
+}
