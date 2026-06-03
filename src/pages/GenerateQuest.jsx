@@ -12,9 +12,12 @@ function GenerateQuest() {
   const [selectedCategory, setSelectedCategory] = useState("");
   const [selectedEnergy, setSelectedEnergy] = useState("");
   const [currentQuest, setCurrentQuest] = useState(null);
+  const [hasGenerated, setHasGenerated] = useState(false);
 
   function generateQuest() {
-    let availableQuests = defaultQuests.filter((quest) => {
+    setHasGenerated(true);
+
+    const availableQuests = defaultQuests.filter((quest) => {
       const matchesSize = quest.size === selectedSize;
       const matchesCategory =
         selectionMode === "all" || quest.category === selectedCategory;
@@ -60,7 +63,10 @@ function GenerateQuest() {
           <div className="button-group">
             <button
               className={selectionMode === "all" ? "active" : ""}
-              onClick={() => setSelectionMode("all")}
+              onClick={() => {
+                setSelectionMode("all");
+                setSelectedCategory("");
+              }}
             >
               Al azar de todos
             </button>
@@ -129,10 +135,16 @@ function GenerateQuest() {
         </article>
       )}
 
-      {currentQuest === null && (
+      {!hasGenerated && (
         <p className="empty-state">
-          Genera una side quest para empezar. Si no aparece nada, prueba con
-          otros filtros.
+          Todavía no has generado ninguna side quest.
+        </p>
+      )}
+
+      {hasGenerated && !currentQuest && (
+        <p className="empty-state">
+          No encontré side quests con esos filtros. Prueba cambiar el tamaño,
+          la energía o la categoría.
         </p>
       )}
     </section>
